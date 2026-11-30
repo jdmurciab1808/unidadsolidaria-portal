@@ -6888,10 +6888,12 @@ article.organismos .field--name-body > p:has(> a > img) img {
     margin: 0 0 40px;
 }
 
+/* Como en Función Pública, el menú azul llega hasta donde termina el
+   contenido del directivo (stretch); las opciones van arriba. */
 .us-equipo__menu {
     display: flex;
-    position: sticky;
-    top: 20px;
+    align-self: stretch;
+    justify-content: flex-start;
     grid-row: 1;
     flex-direction: column;
     gap: 4px;
@@ -7114,16 +7116,15 @@ article.organismos .field--name-body > p:has(> a > img) img {
 
 /* ---- FUNCIONES DESPLEGABLES (páginas de dependencias) ----
    El tema convierte el subtítulo "Funciones" y su contenido en un
-   details.us-funciones: junto a la foto solo se ve "Funciones" y al hacer clic
-   se despliegan. flow-root: queda al lado de la foto sin meterse debajo. */
+   details.us-funciones. Cuando va justo después del cargo, la fila
+   "Funciones" se pega a la franja azul de la foto como parte de ella, y al
+   hacer clic en la franja (js/funciones.js) o en esa fila se despliegan las
+   funciones. El contenido se abre a todo el ancho, debajo de la foto (clear),
+   y en escritorio en dos columnas: no deja espacios en blanco al lado. */
 article.vista-elemento .field--name-body > details.us-funciones {
     display: flow-root;
-    margin: 0 0 24px;
-    border: 1px solid #d2dfef;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 2px 8px rgba(0, 72, 132, 0.06);
-    overflow: hidden;
+    clear: both;
+    margin: 0 0 28px;
 }
 
 article.vista-elemento .field--name-body > details.us-funciones > summary {
@@ -7131,15 +7132,23 @@ article.vista-elemento .field--name-body > details.us-funciones > summary {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 16px 20px;
-    border-left: 4px solid #3366cc;
-    background: #f3f7fd;
-    color: #004884;
+    padding: 14px 22px;
+    border-bottom: 4px solid #3366cc;
+    border-radius: 10px;
+    background: #004884;
+    color: #fff;
     font-family: 'Montserrat', 'montserrat', sans-serif;
-    font-size: 19px;
+    font-size: 14px;
     font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
     list-style: none;
     cursor: pointer;
+    transition: background-color .2s;
+}
+
+article.vista-elemento .field--name-body > details.us-funciones > summary:hover {
+    background: #003a6b;
 }
 
 article.vista-elemento .field--name-body > details.us-funciones > summary::-webkit-details-marker {
@@ -7152,30 +7161,37 @@ article.vista-elemento .field--name-body > details.us-funciones > summary::after
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
     border-radius: 50%;
-    background: #fff;
-    color: #3366cc;
-    font-size: 24px;
+    color: #fff;
+    font-size: 20px;
     font-weight: 400;
+    letter-spacing: 0;
     line-height: 1;
-    transition: transform .25s, background-color .25s, color .25s;
+    transition: transform .25s;
 }
 
 article.vista-elemento .field--name-body > details.us-funciones[open] > summary::after {
     transform: rotate(45deg);
-    background: #3366cc;
-    color: #fff;
 }
 
 article.vista-elemento .field--name-body > details.us-funciones > summary:focus-visible {
-    outline: 3px solid #99b5e6;
-    outline-offset: -3px;
+    outline: 3px solid #ffd200;
+    outline-offset: 2px;
+}
+
+article.vista-elemento .field--name-body > details.us-funciones[open] > summary {
+    border-radius: 10px 10px 0 0;
 }
 
 article.vista-elemento .field--name-body > details.us-funciones > .us-funciones__contenido {
-    padding: 18px 22px 6px;
+    padding: 18px 22px 8px;
+    border: 1px solid #d2dfef;
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    background: #fff;
     color: #333d4a;
     font-size: 16px;
     line-height: 1.75;
@@ -7185,7 +7201,78 @@ article.vista-elemento .field--name-body > details.us-funciones > .us-funciones_
     margin: 0 0 12px;
 }
 
-/* Subtítulos después de las funciones (p. ej. "Grupos y oficinas del Despacho") */
+/* Pegado a la franja de la foto: la franja pierde su borde inferior y la fila
+   "Funciones" lo toma; una línea suave los separa. !important: las reglas de
+   la franja (PERFIL DE DIRECTIVOS) son mucho más específicas. */
+article.vista-elemento .field--name-body > h6:has(+ details.us-funciones) {
+    margin-bottom: 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 0 !important;
+}
+
+article.vista-elemento .field--name-body > .us-funciones__franja {
+    cursor: pointer;
+}
+
+/* La fila "Funciones" del ancho de la franja; el contenido abierto, a todo
+   el ancho, sale de ella como una pestaña. */
+article.vista-elemento .field--name-body > h6 + details.us-funciones > summary {
+    max-width: 560px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0 0 10px 10px;
+}
+
+article.vista-elemento .field--name-body > h6 + details.us-funciones[open] > summary {
+    border-radius: 0;
+}
+
+article.vista-elemento .field--name-body > h6 + details.us-funciones > .us-funciones__contenido {
+    border-top: 1px solid #d2dfef;
+    border-top-left-radius: 0;
+    border-top-right-radius: 10px;
+}
+
+@media (max-width: 767px) {
+    /* Alineada con el nombre y el cargo de la franja */
+    article.vista-elemento .field--name-body > h6 + details.us-funciones > summary {
+        padding: 12px 16px;
+    }
+}
+
+@media (min-width: 992px) {
+    /* La fila "Funciones" del mismo ancho que la columna de la foto */
+    article.vista-elemento .field--name-body > h6 + details.us-funciones > summary {
+        width: 52%;
+        max-width: none;
+    }
+
+    /* Funciones en dos columnas: la mitad de alto */
+    article.vista-elemento .field--name-body > details.us-funciones > .us-funciones__contenido {
+        column-count: 2;
+        column-gap: 44px;
+        padding: 22px 28px 10px;
+    }
+
+    /* Cada función entera en una columna; un párrafo largo hecho con saltos
+       de línea o una lista sí se reparten entre las dos */
+    article.vista-elemento .field--name-body > details.us-funciones > .us-funciones__contenido > p:not(:has(br)),
+    article.vista-elemento .field--name-body > details.us-funciones > .us-funciones__contenido li {
+        break-inside: avoid;
+    }
+
+    article.vista-elemento .field--name-body > details.us-funciones > .us-funciones__contenido > ul,
+    article.vista-elemento .field--name-body > details.us-funciones > .us-funciones__contenido > ol {
+        margin-top: 0;
+    }
+}
+
+/* Subtítulos después de las funciones (p. ej. "Grupos y oficinas del Despacho"
+   o el título de los grupos de la dependencia) */
+article.vista-elemento .field--name-body > details.us-funciones ~ hr {
+    display: none;
+}
+
+article.vista-elemento .field--name-body > details.us-funciones ~ h2,
 article.vista-elemento .field--name-body > details.us-funciones ~ p:has(> strong:only-child) {
     display: flow-root;
     margin: 8px 0 12px;

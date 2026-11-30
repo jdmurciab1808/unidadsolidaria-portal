@@ -71,7 +71,8 @@ function subtheme_unidadsolidaria_preprocess_field(array &$variables) {
  *
  * El subtítulo es un párrafo con solo negrita ("Funciones" o "Funciones:").
  * El desplegable (details.us-funciones) llega hasta el siguiente subtítulo en
- * negrita (p. ej. "Grupos y oficinas del Despacho") o hasta el final.
+ * negrita (p. ej. "Grupos y oficinas del Despacho"), título o línea (hr), o
+ * hasta el final: los grupos de la dependencia quedan fuera.
  */
 function _subtheme_unidadsolidaria_funciones($html) {
   $html = (string) $html;
@@ -97,7 +98,9 @@ function _subtheme_unidadsolidaria_funciones($html) {
     return $html;
   }
   $mover = [];
-  for ($nodo = $titulo->nextSibling; $nodo && $subtitulo($nodo) === NULL; $nodo = $nodo->nextSibling) {
+  $corte = fn($nodo) => $subtitulo($nodo) !== NULL
+    || ($nodo instanceof \DOMElement && in_array($nodo->tagName, ['hr', 'h2', 'h3', 'h4', 'h5', 'h6'], TRUE));
+  for ($nodo = $titulo->nextSibling; $nodo && !$corte($nodo); $nodo = $nodo->nextSibling) {
     $mover[] = $nodo;
   }
   if (!array_filter($mover, fn($n) => $n instanceof \DOMElement)) {
