@@ -103,7 +103,8 @@ if (currentLocation.includes('/es/')) {
 
       const faqItems = document.querySelectorAll(".faq-item");
 
-      faqItems.forEach(item => {
+      // once(): los behaviors se reejecutan con AJAX (admin logueado) y duplicaban el listener
+      once("faq", ".faq-item", context).forEach(item => {
         const btn = item.querySelector(".faq-question");
 
         if (!btn) return; // seguridad
